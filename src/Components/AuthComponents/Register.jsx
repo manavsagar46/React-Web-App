@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { IoEye, IoEyeOff } from "react-icons/io5";
+import { Link } from "react-router-dom";
 
 const Register = () => {
 
@@ -38,9 +39,6 @@ const Register = () => {
   } 
 
   
-
-
-
   return (
     <section id="mainBlock">
       <article className="formContainer">
@@ -76,7 +74,7 @@ const Register = () => {
         </main>
         <footer>
           <p>
-            Aleady have an account? <a href="#">Login</a>
+            Aleady have an account? <Link to="/login">Login</Link>
           </p>
         </footer>
       </article>

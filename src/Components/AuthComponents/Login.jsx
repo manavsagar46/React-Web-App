@@ -1,14 +1,17 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { IoEye, IoEyeOff } from "react-icons/io5";
+import AuthContext, { AuthContextApi } from "../../Pages/AuthContext/AuthContext";
 
 const Login = () => {
-
+    let {popUp, setPopUp} = useContext(AuthContextApi)
     let [isVisibleP, setIsVisibleP] = useState(false);
 
 
   return (
     <section id="mainBlock">
-      <article className="formContainer">
+      <article className="formContainer" 
+        style={{scale:popUp ? "1" : "0", transition: "all 1s"}}
+      >
         <header>
           <p style={{ fontSize: "32px", fontWeight: 500, textAlign: "center" }}>
             Login
@@ -32,7 +35,7 @@ const Login = () => {
         </main>
         <footer>
           <p>
-            Don't have an account? <a href="#">Signup</a>
+            Don't have an account? <a href="/register">Signup</a>
           </p>
         </footer>
       </article>
